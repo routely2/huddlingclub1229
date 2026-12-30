@@ -19,6 +19,7 @@ const buttonText = {
 export function CopyLinkField({ title, description, url }: CopyLinkFieldProps) {
   const titleId = useId();
   const [status, setStatus] = useState<keyof typeof buttonText>("idle");
+  const [showFullUrl, setShowFullUrl] = useState(false);
 
   // 복사 결과를 2초 동안 보여준 뒤 원래 글자로 되돌린다
   useEffect(() => {
@@ -33,6 +34,8 @@ export function CopyLinkField({ title, description, url }: CopyLinkFieldProps) {
       setStatus("copied");
     } catch {
       setStatus("failed");
+      // 직접 선택해서 복사할 수 있게 전체 주소를 계속 보여준다
+      setShowFullUrl(true);
     }
   }
 
@@ -45,7 +48,7 @@ export function CopyLinkField({ title, description, url }: CopyLinkFieldProps) {
         {title}
       </p>
       <div className="flex w-full items-center gap-inline-md">
-        <InputField readOnly value={shortUrl} aria-labelledby={titleId} />
+        <InputField readOnly value={showFullUrl ? url : shortUrl} aria-labelledby={titleId} />
         <Button size="sm" onClick={copyUrl} aria-live="polite">
           {buttonText[status]}
         </Button>

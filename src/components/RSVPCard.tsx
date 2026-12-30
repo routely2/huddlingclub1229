@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/Button";
 import { InfoRow } from "@/components/InfoRow";
 import { Input } from "@/components/Input";
@@ -35,11 +35,20 @@ export function RSVPCard({ state = "form", onSubmit }: RSVPCardProps) {
   const [status, setStatus] = useState<RSVPResponse["status"] | null>(null);
   const [companions, setCompanions] = useState(0);
 
+  const submitted = useRef(false);
+  const doneTitle = useRef<HTMLHeadingElement>(null);
+
   const trimmedName = name.trim();
+
+  // 응답을 보낸 뒤 완료 제목으로 초점을 옮겨 화면 낭독기가 읽게 한다
+  useEffect(() => {
+    if (state === "done" && submitted.current) doneTitle.current?.focus();
+  }, [state]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!trimmedName || !status) return;
+    submitted.current = true;
     // 불참이면 동반 인원은 항상 0으로 보낸다
     onSubmit({ name: trimmedName, status, companions: status === "yes" ? companions : 0 });
   }
@@ -49,7 +58,9 @@ export function RSVPCard({ state = "form", onSubmit }: RSVPCardProps) {
       <div className={cardClass}>
         <div className="flex flex-col items-center gap-stack-sm py-section-lg text-center">
           <SuccessIcon />
-          <h2 className="typo-title-lg text-text-strong">참석 여부를 보냈어요</h2>
+          <h2 ref={doneTitle} tabIndex={-1} className="typo-title-lg text-text-strong outline-none">
+            참석 여부를 보냈어요
+          </h2>
           <p className="typo-body-md text-text-secondary">호스트에게 응답이 전달됐어요.</p>
         </div>
         <div className="flex flex-col gap-inline-md rounded-card bg-surface-subtle p-stack-md">
