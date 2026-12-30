@@ -5,6 +5,7 @@ export default function InvitationNotFound() {
   return (
     <main className="mx-auto w-full max-w-375 px-page-horizontal py-cover-inset">
       <EmptyState
+        titleAs="h1"
         title="초대장을 찾을 수 없어요"
         description="링크가 맞는지 다시 확인해 주세요."
       />

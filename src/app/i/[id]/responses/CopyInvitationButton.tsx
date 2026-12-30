@@ -40,9 +40,13 @@ export function CopyInvitationButton({ path }: CopyInvitationButtonProps) {
 
   return (
     <div className="flex w-full flex-col gap-inline-md">
-      <Button size="lg" onClick={copyUrl} aria-live="polite">
+      <Button size="lg" onClick={copyUrl}>
         {buttonText[status]}
       </Button>
+      {/* 화면에는 안 보이고, 화면 낭독기에만 복사 결과를 알려준다 */}
+      <span role="status" className="sr-only">
+        {status === "idle" ? "" : buttonText[status]}
+      </span>
       {failedUrl && <InputField readOnly value={failedUrl} aria-label="초대장 링크" />}
     </div>
   );

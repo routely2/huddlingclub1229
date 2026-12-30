@@ -49,9 +49,13 @@ export function CopyLinkField({ title, description, url }: CopyLinkFieldProps) {
       </p>
       <div className="flex w-full items-center gap-inline-md">
         <InputField readOnly value={showFullUrl ? url : shortUrl} aria-labelledby={titleId} />
-        <Button size="sm" onClick={copyUrl} aria-live="polite">
+        <Button size="sm" onClick={copyUrl}>
           {buttonText[status]}
         </Button>
+        {/* 화면에는 안 보이고, 화면 낭독기에만 복사 결과를 알려준다 */}
+        <span role="status" className="sr-only">
+          {status === "idle" ? "" : buttonText[status]}
+        </span>
       </div>
       <p className="typo-caption-md text-text-tertiary">{description}</p>
     </div>

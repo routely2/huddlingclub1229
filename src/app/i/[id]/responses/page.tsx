@@ -22,7 +22,9 @@ export default function ResponsesPage({ params, searchParams }: ResponsesPagePro
       <NavBar title="응답 현황" />
       <Suspense
         fallback={
-          <p className="text-center typo-body-md text-text-tertiary">응답을 불러오는 중이에요</p>
+          <p role="status" className="text-center typo-body-md text-text-tertiary">
+            응답을 불러오는 중이에요
+          </p>
         }
       >
         <ResponsesContent params={params} searchParams={searchParams} />
