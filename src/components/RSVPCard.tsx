@@ -85,6 +85,7 @@ export function RSVPCard({ state = "form", onSubmit }: RSVPCardProps) {
         <Input
           label="이름"
           required
+          maxLength={50}
           placeholder="이름을 입력해주세요"
           value={name}
           onChange={(event) => setName(event.target.value)}
@@ -117,6 +118,7 @@ export function RSVPCard({ state = "form", onSubmit }: RSVPCardProps) {
             <Stepper
               aria-labelledby={`${id}-companions`}
               value={companions}
+              max={20}
               onChange={setCompanions}
             />
             <p className="typo-caption-md text-text-tertiary">

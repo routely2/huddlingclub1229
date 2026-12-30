@@ -3,6 +3,7 @@ type SectionHeaderProps = {
   subtitle?: string;
   description?: string;
   tone?: "default" | "inverse";
+  titleAs?: "h1" | "h2"; // 화면에서 가장 큰 제목이면 h1
 };
 
 // inverse: 어두운 배경 위에서 쓰는 흰 글자
@@ -17,6 +18,7 @@ export function SectionHeader({
   subtitle,
   description,
   tone = "default",
+  titleAs: Title = "h2",
 }: SectionHeaderProps) {
   const color = toneClass[tone];
 
@@ -24,9 +26,9 @@ export function SectionHeader({
     <div className="flex w-full flex-col gap-stack-md text-center wrap-anywhere">
       {subtitle && <p className={`typo-preserved-medium-14-2 ${color.subtitle}`}>{subtitle}</p>}
       {title && (
-        <h2 className={`whitespace-pre-line typo-preserved-semibold-25-3 ${color.text}`}>
+        <Title className={`whitespace-pre-line typo-preserved-semibold-25-3 ${color.text}`}>
           {title}
-        </h2>
+        </Title>
       )}
       {description && (
         <p className={`typo-preserved-regular-14-9 ${color.text}`}>{description}</p>

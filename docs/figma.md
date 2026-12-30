@@ -5,6 +5,7 @@ Figma에서 프레임을 선택하고 "Copy link to selection"으로 복사한 �
 
 | 화면 | 경로 | 모바일 프레임 링크 | 데스크톱 프레임 링크 (있을 때만) |
 |---|---|---|---|
-| 초대장 만들기 | `/create` | | |
-| 초대장 보기·응답 | `/i/[id]` | | |
-| 응답 현황 | `/i/[id]/responses` | | |
+| 초대장 만들기 (입력) | `/create` | https://www.figma.com/design/oIrsgVyxVzDkl76lREHKFz/?node-id=1-901 | |
+| 초대장 만들기 (발행 완료) | `/create` | https://www.figma.com/design/oIrsgVyxVzDkl76lREHKFz/?node-id=1-925 | |
+| 초대장 보기·응답 | `/i/[id]` | https://www.figma.com/design/oIrsgVyxVzDkl76lREHKFz/?node-id=1-938 | |
+| 응답 현황 | `/i/[id]/responses` | https://www.figma.com/design/oIrsgVyxVzDkl76lREHKFz/?node-id=1-886 | |

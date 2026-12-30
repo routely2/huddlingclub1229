@@ -6,6 +6,7 @@ type StepperProps = {
   value: number;
   onChange: (value: number) => void;
   min?: number;
+  max?: number;
   "aria-labelledby"?: string;
 };
 
@@ -13,6 +14,7 @@ export function Stepper({
   value,
   onChange,
   min = 0,
+  max,
   "aria-labelledby": labelledBy,
 }: StepperProps) {
   return (
@@ -27,6 +29,7 @@ export function Stepper({
       <StepButton
         icon={<IconPlus size={20} />}
         aria-label="인원 늘리기"
+        disabled={max !== undefined && value >= max}
         onClick={() => onChange(value + 1)}
       />
     </div>

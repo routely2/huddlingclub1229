@@ -16,10 +16,11 @@ export type InvitationResponse = {
   name: string;
   attending: boolean;
   companions: number; // 본인을 뺀 인원. 불참이면 0
+  created_at: string; // 응답을 보낸 시각
 };
 
 export const mockInvitation: Invitation = {
-  id: "7c1e4b9a-3f62-4d8e-9a57-b20d6f81c3e4",
+  id: "demo", // 확인용 주소 /i/demo에 쓰는 값. 진짜 초대장은 무작위 UUID를 쓴다
   host_key: "e58a2d07-91bc-4f3a-8d64-5c7f0b9e12a6",
   title: "허들링 클럽 신년 모임",
   event_at: "2027-01-16T14:00:00+09:00", // 한국 시간 오후 2시
@@ -35,6 +36,7 @@ export const mockResponses: InvitationResponse[] = [
     name: "김허들",
     attending: true,
     companions: 2,
+    created_at: "2026-12-28T14:03:00+09:00",
   },
   {
     id: "a4b7e016-2d95-4c38-8e6f-0d51c9f7b382",
@@ -42,6 +44,7 @@ export const mockResponses: InvitationResponse[] = [
     name: "이펭귄",
     attending: true,
     companions: 0,
+    created_at: "2026-12-28T15:20:00+09:00",
   },
   {
     id: "d82c5f71-b043-4a96-95de-7e18f3a06b2d",
@@ -49,5 +52,6 @@ export const mockResponses: InvitationResponse[] = [
     name: "박남극",
     attending: false,
     companions: 0,
+    created_at: "2026-12-29T09:41:00+09:00",
   },
 ];
